@@ -1,0 +1,78 @@
+[tool.poetry]
+name = "uk-postal-codes-task"
+version = "0.1.0"
+description = ""
+authors = ["mstrumeck <michal.strumecki@wp.pl>"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = "3.14"
+pydantic = "^2.12.4"
+pytest = "^9.0.1"
+click = "^8.3.1"
+mypy = "^1.18.2"
+ruff = "^0.14.6"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".env",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+]
+line-length = 122
+indent-width = 4
+
+[tool.ruff.lint]
+extend-select = [
+    "C4",
+    "E",
+    "I",
+    "PIE",
+    "PLC",
+    "PLE",
+    "PLW",
+    "PTH",
+    "SIM",
+    "UP",
+    "W",
+    "C90",
+    "Q"
+]
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+[tool.isort]
+multi_line_output = 3
+include_trailing_comma = true
+line_length = 122
+
+[tool.poetry.scripts]
+validate-postcode = "src.cli:main"

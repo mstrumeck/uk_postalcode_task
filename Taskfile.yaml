@@ -1,0 +1,28 @@
+version: '3'
+
+vars:
+  IMAGE_NAME: uk-postal-codes-task
+
+tasks:
+
+  check:
+    desc: Checking code
+    cmds:
+      - ruff check .
+      - mypy .
+
+  test:
+    desc: Build docker image and run tests
+    cmds:
+      - docker build --target test -t {{.IMAGE_NAME}}-test .
+      - docker run --rm {{.IMAGE_NAME}}-test
+
+  build:
+    desc: Build image
+    cmds:
+      - docker build --target runtime -t {{.IMAGE_NAME}}-app .
+
+  run:
+    desc: Run image
+    cmds:
+      - docker run --rm {{.IMAGE_NAME}}-app "{{.CLI_ARGS}}"
